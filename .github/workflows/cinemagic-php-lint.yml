@@ -50,7 +50,7 @@ jobs:
       - name: Re-run seed statements to check idempotency
         run: |
           awk '/^-- Seed: sample screen/{seed=1} seed {print}' db.sql > /tmp/seed.sql
-          mysql -h 127.0.0.1 -uroot -proot < /tmp/seed.sql
+          mysql -h 127.0.0.1 -uroot -proot movie_db < /tmp/seed.sql
       - name: Verify sample record counts remain stable
         run: |
           actual=$(mysql -N -h 127.0.0.1 -uroot -proot movie_db -e "SELECT CONCAT((SELECT COUNT(*) FROM screens), ',', (SELECT COUNT(*) FROM seats), ',', (SELECT COUNT(*) FROM movies), ',', (SELECT COUNT(*) FROM shows));")
