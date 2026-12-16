@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - "**.php"
+      - "db.sql"
       - ".github/workflows/cinemagic-php-lint.yml"
   workflow_dispatch:
 
