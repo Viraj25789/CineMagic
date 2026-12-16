@@ -28,7 +28,7 @@ PHP 8+, MySQL 8+ or MariaDB 10.4+, MySQLi, Bootstrap 5, and Bootstrap Icons.
    mysql -u root -p < db.sql
    ```
 
-   The script creates `movie_db` if it does not exist and seeds sample movies, shows, a screen, and seats. It does not create a default administrator account or drop an existing database.
+   The script creates `movie_db` and its tables for a fresh setup, then seeds sample movies, shows, a screen, and seats. Seed inserts use unique keys and ignore/update rules to avoid duplicate movie titles, same-screen show slots, or seats if the seed statements are rerun. The full schema file is an initial setup script, not a migration for an already-created database. It does not create a default administrator account or drop an existing database.
 
 3. Configure database connection environment variables. Defaults in `config.php` are intended only for a local development setup.
 
