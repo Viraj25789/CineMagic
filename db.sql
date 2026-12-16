@@ -30,7 +30,8 @@ CREATE TABLE movies (
   duration_mins INT DEFAULT 120,
   rating VARCHAR(10) DEFAULT 'UA',
   poster_url VARCHAR(400),
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY movie_title_unique (title)
 ) ENGINE=InnoDB;
 
 -- Screens (auditoriums) - fixed column names
@@ -63,7 +64,8 @@ CREATE TABLE shows (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE,
   FOREIGN KEY (screen_id) REFERENCES screens(id) ON DELETE CASCADE,
-  INDEX (show_datetime)
+  INDEX (show_datetime),
+  UNIQUE KEY unique_movie_screen_datetime (movie_id, screen_id, show_datetime)
 ) ENGINE=InnoDB;
 
 -- Bookings
@@ -109,24 +111,23 @@ INSERT INTO screens (id, name, total_rows, total_cols) VALUES (1, 'Screen 1', 6,
 ON DUPLICATE KEY UPDATE name=VALUES(name), total_rows=VALUES(total_rows), total_cols=VALUES(total_cols);
 
 -- Generate seats for Screen 1
+DROP PROCEDURE IF EXISTS seed_seats_screen1;
 DELIMITER //
 CREATE PROCEDURE seed_seats_screen1()
 BEGIN
   DECLARE r INT DEFAULT 0;
   DECLARE c INT;
   DECLARE rowchar CHAR(1);
-  IF (SELECT COUNT(*) FROM seats WHERE screen_id=1) = 0 THEN
-    SET r = 0;
+  SET r = 0;
     WHILE r < 6 DO
       SET rowchar = CHAR(65 + r); -- 'A'..
       SET c = 1;
       WHILE c <= 10 DO
-        INSERT INTO seats (screen_id, seat_row, seat_col) VALUES (1, rowchar, c);
+        INSERT IGNORE INTO seats (screen_id, seat_row, seat_col) VALUES (1, rowchar, c);
         SET c = c + 1;
       END WHILE;
       SET r = r + 1;
     END WHILE;
-  END IF;
 END//
 DELIMITER ;
 CALL seed_seats_screen1();
