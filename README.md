@@ -60,6 +60,8 @@ PHP 8+, MySQL 8+ or MariaDB 10.4+, MySQLi, Bootstrap 5, and Bootstrap Icons.
 
 7. Admin sign-in is at http://127.0.0.1:8000/admin/admin_login.php.
 
+For a step-by-step Windows setup using XAMPP and phpMyAdmin, see [LOCAL_SETUP_WINDOWS.md](LOCAL_SETUP_WINDOWS.md).
+
 ## Important booking behavior
 
 - The payment flow is a mock demonstration. It does not charge a card or integrate a payment gateway.
