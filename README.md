@@ -9,7 +9,7 @@ CineMagic is a PHP and MySQL movie-ticket booking application. Customers can bro
 - Movie listings, details, and showtimes
 - Seat selection with current booked-seat display
 - Checkout and mock payment confirmation
-- Customer registration, login, and booking history
+- Customer registration (12-character minimum password), login, and booking history
 - Admin login and management of movies, screens, and shows
 - Sales and booking views
 - Prepared SQL statements, password hashing, CSRF tokens, and transactional seat reservation
