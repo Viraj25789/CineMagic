@@ -7,7 +7,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
   $pass = $_POST['password'] ?? '';
   if($name==='') $errors[]="Name is required";
   if(!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[]="Valid email required";
-  if(strlen($pass) < 6) $errors[]="Password must be at least 6 chars";
+  if(strlen($pass) < 12) $errors[]="Password must be at least 12 characters";
   if(!$errors){
     $stmt = $mysqli->prepare("SELECT id FROM users WHERE email=?");
     $stmt->bind_param("s",$email);
@@ -60,7 +60,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
             <label class="form-label">Password</label>
             <div class="input-group">
               <span class="input-group-text"><i class="bi bi-lock"></i></span>
-              <input type="password" class="form-control" name="password" required minlength="6">
+              <input type="password" class="form-control" name="password" required minlength="12" autocomplete="new-password">
             </div>
           </div>
           <button class="btn btn-primary w-100 btn-lg">Register</button>
