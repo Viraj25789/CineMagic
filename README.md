@@ -1,5 +1,9 @@
 # CineMagic — Movie Ticket Booking System
 
+**Live demo:** https://cinemagic.gamer.free/
+
+A hosted portfolio demonstration. Payments are simulated; no real card is charged.
+
 ![CineMagic PHP lint](https://github.com/Viraj25789/CineMagic/actions/workflows/cinemagic-php-lint.yml/badge.svg)
 
 CineMagic is a PHP and MySQL movie-ticket booking application. Customers can browse movies and showtimes, select seats, and place demo bookings. Administrators manage movies, screens, and shows.
