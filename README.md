@@ -76,7 +76,7 @@ For a step-by-step Windows setup using XAMPP and phpMyAdmin, see [LOCAL_SETUP_WI
 - Configure a dedicated database account with a strong password; do not use the local root defaults in production.
 - Serve over HTTPS so session cookies are marked secure.
 - Admin password changes require the current password. If an admin loses access, reset the password through a trusted database administrator process.
-- Add rate limiting and account lockout controls to login endpoints before public deployment.
+- Add rate limiting and account lockout controls to login endpoints before handling real users; the current project should be treated as a portfolio demo, not a production ticketing service.
 - Review all admin workflows, database backups, error monitoring, and retention policies before handling real users.
 - This is a learning/portfolio project, not a production ticketing or payment platform.
 
